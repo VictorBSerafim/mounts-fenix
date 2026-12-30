@@ -1,0 +1,112 @@
+# Depois de mudar algo, reinicie o servidor. Valores fora do intervalo aceito são trocados pelo padrão, com aviso no console.
+# Nenhuma opção aumenta a velocidade das montarias, de propósito: um cavalo rápido demais obriga o servidor a carregar terreno sem parar.
+
+nado:
+  # Cavalo, burro, mula, camelo e cavalo zumbi boiam quando há um jogador montado.
+  # O cavalo esqueleto fica sempre como no jogo original: anda no fundo.
+  ativo: true
+
+selas:
+  vigor:
+    # Corações a mais para a montaria.
+    coracoes: 5
+  pena:
+    # Porcentagem a mais na altura do pulo. Não vale para o camelo, porque a investida dele iria mais longe.
+    pulo: 30
+    # Porcentagem a menos no dano de queda, da montaria e de quem está nela.
+    dano-de-queda: 50
+  gelo:
+    # Blocos de gelo em volta da montaria.
+    raio: 3
+    # Tempo até o gelo derreter depois que a montaria se afasta.
+    segundos: 4
+
+# Chance, em porcentagem, de cada sela aparecer em um baú, além do saque normal. Cada baú sorteia cada sela da lista uma vez.
+saque:
+  vigor:
+    "minecraft:chests/simple_dungeon": 3
+    "minecraft:chests/stronghold_corridor": 4
+    "minecraft:chests/woodland_mansion": 4
+    "minecraft:chests/trial_chambers/reward": 3
+  pena:
+    "minecraft:chests/pillager_outpost": 6
+    "minecraft:chests/end_city_treasure": 4
+    "minecraft:chests/jungle_temple": 6
+    "minecraft:chests/desert_pyramid": 3
+  brasa:
+    "minecraft:chests/nether_bridge": 4
+    "minecraft:chests/bastion_other": 3
+    "minecraft:chests/bastion_hoglin_stable": 6
+    "minecraft:chests/bastion_treasure": 8
+    "minecraft:chests/ruined_portal": 2
+  gelo:
+    "minecraft:chests/shipwreck_supply": 3
+    "minecraft:chests/shipwreck_treasure": 4
+    "minecraft:chests/underwater_ruin_big": 5
+    "minecraft:chests/buried_treasure": 6
+  neve:
+    "minecraft:chests/igloo_chest": 25
+    "minecraft:chests/village/village_snowy_house": 4
+    "minecraft:chests/ancient_city_ice_box": 10
+  # Baús de estruturas trazidas por data packs: a chance de vir uma das cinco selas, sorteada.
+  outros-data-packs: 1
+
+treino:
+  # HORSE = cavalo, DONKEY = burro, MULE = mula, CAMEL = camelo, SKELETON_HORSE = cavalo esqueleto, ZOMBIE_HORSE = cavalo zumbi.
+  montarias: [HORSE, DONKEY, MULE, CAMEL]
+  nivel-maximo: 50
+  # Bônus no nível máximo, em porcentagem do valor de nascença. Cresce por igual a cada nível e soma com o das selas.
+  # O do pulo é sobre a altura e não vale para o camelo.
+  vida: 30
+  pulo: 15
+  # Quantas vezes mais rápido a montaria se cura sozinha no nível máximo. 1 desliga.
+  cura: 3
+  # Porcentagem a menos no dano causado por monstros no nível máximo. Não vale para queda, fogo nem jogadores.
+  couro-grosso: 20
+  # No nível máximo, a montaria não empina mais ao levar dano.
+  coragem: true
+  # O nível seguinte custa: custo-inicial + nível atual x custo-por-nivel. Com 40 e 8, chegar ao 50 custa 11800 pontos.
+  custo-inicial: 40
+  custo-por-nivel: 8
+  # Pontos por 100 blocos cavalgados. Só conta com sela e com o jogador conduzindo.
+  por-100-blocos: 10
+  # Pontos por salto bem carregado.
+  por-salto: 2
+  segundos-entre-saltos: 3
+  por-racao: 100
+
+racao:
+  # Ingredientes, um de cada, em qualquer posição da bancada. No máximo 9.
+  receita: [HAY_BLOCK, GOLDEN_CARROT, APPLE, SUGAR]
+  quantidade: 2
+
+# A trombeta chama uma montaria no nível máximo de treino, de qualquer distância, mas nunca de outra dimensão.
+trombeta:
+  # Ingredientes, um de cada, em qualquer posição da bancada. No máximo 9. O som é o do chifre de cabra usado.
+  receita: [GOAT_HORN, GOLD_INGOT, GOLD_INGOT, GOLD_INGOT, GOLD_INGOT, ENDER_PEARL]
+  # Espera entre um chamado atendido e o próximo.
+  segundos: 30
+
+# Armaduras de cavalo feitas na mesa de ferraria. Mudar os números só vale para as armaduras feitas depois.
+armaduras:
+  # Pontos de armadura, resistência da armadura (contra golpes fortes) e porcentagem do empurrão que o cavalo ignora.
+  # Para comparar: a de diamante do jogo tem protecao 11, resistencia 2 e empurrao 0.
+  netherite:
+    protecao: 13
+    resistencia: 3
+    empurrao: 10
+  # Só pode ser feita com o plugin da Enderite (Gear Fenix) instalado.
+  enderite:
+    protecao: 15
+    resistencia: 4
+    empurrao: 15
+  # De quanto em quanto tempo, em minutos, a de Enderite salva o cavalo do vazio.
+  espera-do-vazio: 20
+
+# Desenho das duas armaduras. Quem recusar vê o ícone da de diamante, e a armadura no cavalo fica invisível.
+texturas:
+  ativo: true
+  url: "https://raw.githubusercontent.com/VictorBSerafim/mounts-fenix/main/dist/mounts-fenix-textures-1.0.0.zip"
+  sha1: "62469cb4411d50b91c309d21b84621564930d553"
+  aviso: "Texturas das armaduras de cavalo deste servidor."
+  obrigatorio: false
