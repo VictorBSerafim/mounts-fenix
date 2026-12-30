@@ -30,8 +30,8 @@ public final class MountsPlugin extends JavaPlugin {
         VoidRescue rescue = new VoidRescue(this, armors, places, settings.voidWaitMinutes());
         mounts = new Mounts(this, settings, items, bonuses, training, ice, rescue);
         Trumpets trumpets = new Trumpets(this, items, training, places, new MountFinder(this), settings.trumpetWaitTicks());
-        for (Listener listener : List.of(ice, places, trumpets, armors, rescue, new TrainingPerks(this, training), new RideListener(mounts), new SaddleLoot(settings, items),
-            new AnimalListener(this, mounts, new MountSheet(items, training)))) {
+        for (Listener listener : List.of(ice, places, trumpets, armors, rescue, new TrainingPerks(this, training), new RideListener(mounts), new ChestLoot(settings, items, armors), new ArmorBonusEffects(this, armors, settings.armorBonuses()),
+            new AnimalListener(this, mounts, new MountSheet(items, armors, training)))) {
             getServer().getPluginManager().registerEvents(listener, this);
         }
         Objects.requireNonNull(getCommand("montarias")).setExecutor(new MountsCommand(items, armors));

@@ -4,9 +4,14 @@ import com.google.common.collect.ImmutableMultimap;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.Equippable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.TextDecoration;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.Keyed;
 import org.bukkit.Material;
@@ -20,6 +25,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.PrepareSmithingEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.EquipmentSlotGroup;
+import org.bukkit.inventory.ItemRarity;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.RecipeChoice.MaterialChoice;
 import org.bukkit.inventory.SmithingInventory;
@@ -30,7 +36,10 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.tag.DamageTypeTags;
 
-/** Horse armors made at the smithing table. Both are diamond horse armors underneath, so the game lets only horses wear them. */
+/**
+ * Horse armors made at the smithing table, and the bonus templates that go on any horse armor. The new armors are diamond
+ * horse armors underneath, so the game lets only horses wear them.
+ */
 @SuppressWarnings("UnstableApiUsage")
 final class HorseArmors implements Listener {
     /** Toughness makes strong hits lose less to armor. Knockback is the fraction resisted. */
@@ -40,17 +49,28 @@ final class HorseArmors implements Listener {
     /** Written by the Enderite plugin (Gear Fenix) in its items, which are all trial keys underneath. */
     private static final NamespacedKey ENDERITE_ITEM = new NamespacedKey("enderitefenix", "id");
     private static final Material ENDERITE_BASE = Material.TRIAL_KEY;
+    /** Has no recipe or use of its own; vaults only take a key with nothing changed. */
+    private static final Material TEMPLATE_BASE = Material.TRIAL_KEY;
+    private static final Material[] ALL = {Material.LEATHER_HORSE_ARMOR, Material.IRON_HORSE_ARMOR, Material.GOLDEN_HORSE_ARMOR, BASE};
 
     private final Map<HorseArmor, Protection> protections;
     private final NamespacedKey armorKey;
     private final NamespacedKey netheriteRecipe;
     private final NamespacedKey enderiteRecipe;
+    private final NamespacedKey templateKey;
+    private final NamespacedKey bonusKey;
+    private final Map<NamespacedKey, ArmorBonus> bonusRecipes = new HashMap<>();
 
     HorseArmors(Plugin plugin, Map<HorseArmor, Protection> protections) {
         this.protections = protections;
         armorKey = new NamespacedKey(plugin, "horse_armor");
         netheriteRecipe = new NamespacedKey(plugin, "netherite_horse_armor");
         enderiteRecipe = new NamespacedKey(plugin, "enderite_horse_armor");
+        templateKey = new NamespacedKey(plugin, "armor_template");
+        bonusKey = new NamespacedKey(plugin, "armor_bonus");
+        for (ArmorBonus bonus : ArmorBonus.values()) {
+            bonusRecipes.put(new NamespacedKey(plugin, "horse_armor_" + bonus.id), bonus);
+        }
     }
 
     /** The recipes only open the slots of the table. What comes out is decided in onSmithing. */
@@ -61,6 +81,63 @@ final class HorseArmors implements Listener {
             Bukkit.addRecipe(new SmithingTransformRecipe(enderiteRecipe, create(HorseArmor.ENDERITE),
                 new MaterialChoice(ENDERITE_BASE), new MaterialChoice(BASE), new MaterialChoice(ENDERITE_BASE)), true);
         }
+        bonusRecipes.forEach((key, bonus) -> Bukkit.addRecipe(new SmithingTransformRecipe(key, withBonus(new ItemStack(BASE), bonus),
+            new MaterialChoice(TEMPLATE_BASE), new MaterialChoice(ALL), new MaterialChoice(bonus.material)), true));
+    }
+
+    ItemStack createTemplate(ArmorBonus bonus) {
+        ItemStack item = new ItemStack(TEMPLATE_BASE);
+        item.editMeta(meta -> {
+            meta.itemName(Component.text("Molde: " + bonus.title, bonus.color));
+            List<Component> lore = MountItems.lore(bonus.description);
+            lore.addAll(MountItems.lore("", "Na mesa de ferraria, com uma", "armadura de cavalo e:"));
+            lore.add(Component.translatable(bonus.material, bonus.color).decoration(TextDecoration.ITALIC, false));
+            meta.lore(lore);
+            meta.setItemModel(NamespacedKey.minecraft(bonus.trim + "_armor_trim_smithing_template"));
+            setLook(meta, bonus.look());
+            meta.setRarity(ItemRarity.EPIC);
+            meta.getPersistentDataContainer().set(templateKey, PersistentDataType.STRING, bonus.id);
+        });
+        return item;
+    }
+
+    /** A copy of the armor with the bonus in place of the one it had. */
+    private ItemStack withBonus(ItemStack piece, ArmorBonus bonus) {
+        ArmorBonus old = bonusOf(piece);
+        ItemStack changed = piece.asOne();
+        changed.editMeta(meta -> {
+            List<Component> lore = new ArrayList<>(meta.hasLore() ? meta.lore() : List.of());
+            if (old != null) {
+                Set<String> oldLines = bonusLore(old).stream().map(HorseArmors::plain).collect(Collectors.toSet());
+                lore.removeIf(line -> oldLines.contains(plain(line)));
+            }
+            lore.addAll(bonusLore(bonus));
+            meta.lore(lore);
+            meta.setEnchantmentGlintOverride(true);
+            meta.getPersistentDataContainer().set(bonusKey, PersistentDataType.STRING, bonus.id);
+        });
+        return changed;
+    }
+
+    private static List<Component> bonusLore(ArmorBonus bonus) {
+        List<Component> lore = new ArrayList<>();
+        lore.add(Component.text(bonus.title, bonus.color).decoration(TextDecoration.ITALIC, false));
+        lore.addAll(MountItems.lore(bonus.description));
+        return lore;
+    }
+
+    private static String plain(Component line) {
+        return PlainTextComponentSerializer.plainText().serialize(line);
+    }
+
+    /** Null when the armor has none, or when there is no armor. */
+    ArmorBonus bonusOf(ItemStack armor) {
+        String id = armor == null || armor.isEmpty() ? null : armor.getPersistentDataContainer().get(bonusKey, PersistentDataType.STRING);
+        return id == null ? null : ArmorBonus.byId(id);
+    }
+
+    ArmorBonus bonusOf(AbstractHorse mount) {
+        return bonusOf(mount.getEquipment().getItem(EquipmentSlot.BODY));
     }
 
     ItemStack create(HorseArmor armor) {
@@ -132,6 +209,10 @@ final class HorseArmors implements Listener {
             boolean complete = of(piece) == HorseArmor.NETHERITE && isEnderite(table.getInputTemplate(), "template")
                 && isEnderite(table.getInputMineral(), "ingot");
             event.setResult(complete ? upgrade(piece, HorseArmor.ENDERITE) : null);
+        } else if (bonusRecipes.containsKey(recipe.getKey())) {
+            ArmorBonus bonus = bonusRecipes.get(recipe.getKey());
+            String template = table.getInputTemplate().getPersistentDataContainer().get(templateKey, PersistentDataType.STRING);
+            event.setResult(bonus.id.equals(template) && bonusOf(piece) != bonus ? withBonus(piece, bonus) : null);
         }
     }
 

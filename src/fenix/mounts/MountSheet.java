@@ -18,10 +18,12 @@ final class MountSheet {
     private static final Locale LOCALE = Locale.of("pt", "BR");
 
     private final MountItems items;
+    private final HorseArmors armors;
     private final Training training;
 
-    MountSheet(MountItems items, Training training) {
+    MountSheet(MountItems items, HorseArmors armors, Training training) {
         this.items = items;
+        this.armors = armors;
         this.training = training;
     }
 
@@ -49,6 +51,10 @@ final class MountSheet {
         Saddle saddle = items.saddleOf(mount.getInventory().getSaddle());
         if (saddle != null) {
             sheet.appendNewline().append(Component.text(saddle.title, saddle.color));
+        }
+        ArmorBonus bonus = armors.bonusOf(mount);
+        if (bonus != null) {
+            sheet.appendNewline().append(Component.text("Armadura com " + bonus.title, bonus.color));
         }
         player.sendMessage(sheet);
     }

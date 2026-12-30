@@ -1,15 +1,15 @@
 name: MountsFenix
-version: 1.0.0
+version: 1.1.0
 main: fenix.mounts.MountsPlugin
 api-version: "1.21.4"
 softdepend: [vane-regions, GearFenix, EnderiteFenix]
 description: Swimming mounts, mythic saddles, horse armors, mount stats, training and trumpets that call a mount.
 commands:
   montarias:
-    description: Entrega uma sela mítica, uma armadura de cavalo, ração de treino ou uma trombeta.
-    usage: "/montarias <vigor|pena|brasa|gelo|neve|armadura-netherite|armadura-enderite|racao|trombeta> [jogador]"
+    description: Entrega uma sela mítica, uma armadura de cavalo, um molde, ração de treino ou uma trombeta.
+    usage: "/montarias <vigor|pena|brasa|gelo|neve|armadura-netherite|armadura-enderite|molde-espinhos|molde-muralha|molde-guardia|molde-ultima-chance|racao|trombeta> [jogador]"
     permission: mountsfenix.admin
 permissions:
   mountsfenix.admin:
-    description: Receber selas míticas, armaduras, ração e trombetas pelo comando.
+    description: Receber selas míticas, armaduras, moldes, ração e trombetas pelo comando.
     default: op

@@ -3,7 +3,7 @@
 [![English](https://img.shields.io/badge/English-1f6feb?style=for-the-badge)](README.md)
 [![Mudar para português](https://img.shields.io/badge/Portugu%C3%AAs-30363d?style=for-the-badge)](README.pt-BR.md)
 
-A Paper 1.21.4 plugin that makes mounts float, adds five mythic saddles and two horse armors, shows the stats of each animal and lets players train them until they answer to a trumpet.
+A Paper 1.21.4 plugin that makes mounts float, adds five mythic saddles, two horse armors and four rare armor bonuses, shows the stats of each animal and lets players train them until they answer to a trumpet.
 
 Nothing here makes a mount faster. A mount that is too fast forces the server to load terrain all the time.
 
@@ -54,6 +54,23 @@ Both are made at the smithing table. The name and enchantments of the piece stay
 - As with the game's own armors, only horses can wear them.
 - The server offers a small texture pack to each player who joins. **For those who decline it, the armor is invisible on the horse**, and its icon is the diamond one. The protection is the same.
 
+### Rare bonuses
+
+Four rare templates come in structure chests, on top of the normal loot. At the smithing table, each one puts its bonus on any horse armor, from leather to Enderite.
+
+| Template | Material | What it does | Chests (chance) |
+|---|---|---|---|
+| Thorns | Prismarine shard | Half of the damage of a close hit goes back to the attacker | Jungle temple (6%), big underwater ruin (3%), trial chamber reward (2%) |
+| Wall | Obsidian | Half of the damage from projectiles and explosions | Pillager outpost (5%), Nether fortress (4%), stronghold corridor (3%) |
+| Guardian | Golden apple | The horse takes 30% of the damage of hits and explosions on its rider, and stops before it would have less than 4 hearts left | Woodland mansion (6%), buried treasure (4%), desert pyramid (3%) |
+| Last Chance | Totem of Undying | Saves the horse from death once every 30 minutes, with 30% of its health, regeneration and fire resistance for 10 seconds | Bastion treasure (6%), ancient city (3%), End city (3%) |
+
+- With the texture pack, each template has its own drawing. Players who decline it see an armor trim template of the game.
+- An armor holds one bonus. Another template replaces it.
+- The bonus stays when the armor becomes netherite or Enderite.
+- The Last Chance does not work in the void. Its wait belongs to the horse, so swapping armors does not skip it.
+- Chests from data packs with their own loot tables have a 0.5% chance of holding any of the four.
+
 ## Stats
 
 Right-click a mount with plain paper to see its health, speed, jump height, training and saddle in the chat. The paper is not used up.
@@ -92,14 +109,14 @@ The trumpet (Trombeta) calls a mount from any distance, even when nobody is near
 
 - Inside a [vane](https://github.com/oddlama/vane) region, only players with the build permission can freeze water. vane is optional.
 - Chances, chests, bonuses, armor values, training, recipes and textures are in `plugins/MountsFenix/config.yml`. Restart the server after changing it.
-- `/montarias <vigor|pena|brasa|gelo|neve|armadura-netherite|armadura-enderite|racao|trombeta> [player]` gives an item. It needs the `mountsfenix.admin` permission, which operators have.
+- `/montarias <vigor|pena|brasa|gelo|neve|armadura-netherite|armadura-enderite|molde-espinhos|molde-muralha|molde-guardia|molde-ultima-chance|racao|trombeta> [player]` gives an item. It needs the `mountsfenix.admin` permission, which operators have.
 - In-game texts are in Brazilian Portuguese.
 - If you remove the plugin, bonuses already on an animal stay on it. Take the mythic saddles off first.
 
 ## Installation
 
 1. Back up your world.
-2. Put [`mounts-fenix-1.0.0.jar`](dist/mounts-fenix-1.0.0.jar) in the server's `plugins` folder.
+2. Put [`mounts-fenix-1.1.0.jar`](dist/mounts-fenix-1.1.0.jar) in the server's `plugins` folder.
 3. Restart the server.
 
 ## Building
@@ -114,12 +131,12 @@ After changing `resource-pack/`, run `./textures.sh /path/to/jdk-21/bin` before 
 
 ## Test status
 
-Version 1.0.0 was tested on a Paper 1.21.4 server with simulated players and mounts that move with the game's own physics. It was also played with a real Minecraft client on a local test server, where the floating, the horse armors with their textures and the rescue from the void worked well.
+Version 1.0.0 was tested on a Paper 1.21.4 server with simulated players and mounts that move with the game's own physics. It was also played with a real Minecraft client on a local test server, where the floating, the horse armors with their textures and the rescue from the void worked well. The four rare bonuses of 1.1.0 and their templates were also tried there with a real client.
 
-- Covered: floating on water and lava and climbing ashore with every type of mount, the skeleton horse on the bottom, each saddle put on and taken off, death, server restart, unloaded chunks, chest loot, training, stats, vane regions, the horse armors (smithing, protection, lava and falls into the void, ridden or not) and the trumpet (unloaded chunks, long distances, other dimensions, restarts and a server that crashes right after a call).
+- Covered: floating on water and lava and climbing ashore with every type of mount, the skeleton horse on the bottom, each saddle put on and taken off, death, server restart, unloaded chunks, chest loot, training, stats, vane regions, the horse armors (smithing, protection, lava and falls into the void, ridden or not), the rare bonuses (smithing, loot and each effect) and the trumpet (unloaded chunks, long distances, other dimensions, restarts and a server that crashes right after a call).
 - With a very high ping (500 ms), a floating horse still bobs a little, and the ice may show up slightly late in front of the fastest horses.
 - Cost with 10 mounted players on a desktop PC, for each 50 ms tick: 0.06 to 0.11 ms on land, 0.10 ms floating and 0.50 ms with all ten running over water with the Ice saddle. With nobody mounted, no task runs.
 
 ## License
 
-[MIT](LICENSE), except for the armor textures: they are the game's diamond horse armor with other colors, and the original belongs to Mojang.
+[MIT](LICENSE), except for the textures: the armors are the game's diamond horse armor with other colors, and the templates have the shape and shading of the game's armor trim templates. The originals belong to Mojang.

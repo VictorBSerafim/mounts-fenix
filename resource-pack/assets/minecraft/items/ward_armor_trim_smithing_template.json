@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "cases": [
+      {
+        "when": "mountsfenix:wall_template",
+        "model": { "type": "minecraft:model", "model": "mountsfenix:item/wall_template" }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/ward_armor_trim_smithing_template"
+    }
+  }
+}

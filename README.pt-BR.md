@@ -3,7 +3,7 @@
 [![Switch to English](https://img.shields.io/badge/English-30363d?style=for-the-badge)](README.md)
 [![Português](https://img.shields.io/badge/Portugu%C3%AAs-1f6feb?style=for-the-badge)](README.pt-BR.md)
 
-Um plugin para Paper 1.21.4 que faz as montarias boiarem, acrescenta cinco selas míticas e duas armaduras de cavalo, mostra a ficha de cada animal e permite treiná-los até que atendam a uma trombeta.
+Um plugin para Paper 1.21.4 que faz as montarias boiarem, acrescenta cinco selas míticas, duas armaduras de cavalo e quatro bônus raros de armadura, mostra a ficha de cada animal e permite treiná-los até que atendam a uma trombeta.
 
 Nada aqui deixa uma montaria mais rápida. Uma montaria rápida demais obriga o servidor a carregar terreno sem parar.
 
@@ -54,6 +54,23 @@ As duas são feitas na mesa de ferraria. O nome e os encantamentos da peça cont
 - Como no jogo, só o cavalo usa armadura.
 - O servidor oferece um pacote de texturas pequeno a cada jogador que entra. **Para quem recusar, a armadura fica invisível no cavalo**, e o ícone é o da de diamante. A proteção é a mesma.
 
+### Bônus raros
+
+Quatro moldes raros aparecem em baús de estruturas, além do saque normal. Na mesa de ferraria, cada um põe seu bônus em qualquer armadura de cavalo, do couro à Enderite.
+
+| Molde | Material | O que faz | Baús (chance) |
+|---|---|---|---|
+| Espinhos | Fragmento de prismarinho | Metade do dano de um golpe de perto volta para quem bateu | Templo da selva (6%), ruína submersa grande (3%), cofre da câmara de provação (2%) |
+| Muralha | Obsidiana | Metade do dano de projéteis e explosões | Posto de saqueadores (5%), fortaleza do Nether (4%), corredor da fortaleza do End (3%) |
+| Guardiã | Maçã dourada | O cavalo recebe 30% do dano de golpes e explosões em quem está montado, e para antes de ficar com menos de 4 corações | Mansão da floresta (6%), tesouro enterrado (4%), pirâmide do deserto (3%) |
+| Última Chance | Totem da imortalidade | Salva o cavalo da morte uma vez a cada 30 minutos, com 30% da vida, regeneração e resistência ao fogo por 10 segundos | Tesouro do bastião (6%), cidade ancestral (3%), cidade do End (3%) |
+
+- Com o pacote de texturas, cada molde tem o próprio desenho. Quem recusar vê um molde de acabamento do jogo.
+- Cada armadura guarda um bônus. Outro molde troca o que ela tinha.
+- O bônus continua quando a armadura vira netherite ou Enderite.
+- A Última Chance não funciona no vazio. A espera é do cavalo, então trocar de armadura não a pula.
+- Baús de data packs com tabelas de saque próprias têm 0,5% de chance de trazer um dos quatro.
+
 ## Ficha
 
 Clique com o botão direito em uma montaria, com papel comum na mão, para ver no chat a vida, a velocidade, a altura do pulo, o treino e a sela. O papel não é gasto.
@@ -92,14 +109,14 @@ A trombeta chama uma montaria de qualquer distância, mesmo sem ninguém perto d
 
 - Dentro de uma região do [vane](https://github.com/oddlama/vane), só quem tem permissão para construir congela a água. O vane é opcional.
 - Chances, baús, bônus, números das armaduras, treino, receitas e texturas ficam em `plugins/MountsFenix/config.yml`. Reinicie o servidor depois de mudar.
-- `/montarias <vigor|pena|brasa|gelo|neve|armadura-netherite|armadura-enderite|racao|trombeta> [jogador]` entrega um item. Exige a permissão `mountsfenix.admin`, que os operadores têm.
+- `/montarias <vigor|pena|brasa|gelo|neve|armadura-netherite|armadura-enderite|molde-espinhos|molde-muralha|molde-guardia|molde-ultima-chance|racao|trombeta> [jogador]` entrega um item. Exige a permissão `mountsfenix.admin`, que os operadores têm.
 - Os textos do jogo são em português do Brasil.
 - Se você remover o plugin, os bônus que já estão em um animal ficam nele. Tire as selas míticas antes.
 
 ## Instalação
 
 1. Faça backup do mundo.
-2. Coloque [`mounts-fenix-1.0.0.jar`](dist/mounts-fenix-1.0.0.jar) na pasta `plugins` do servidor.
+2. Coloque [`mounts-fenix-1.1.0.jar`](dist/mounts-fenix-1.1.0.jar) na pasta `plugins` do servidor.
 3. Reinicie o servidor.
 
 ## Compilação
@@ -114,12 +131,12 @@ Depois de mudar algo em `resource-pack/`, rode `./textures.sh /caminho/do/jdk-21
 
 ## Situação dos testes
 
-A versão 1.0.0 foi testada em um servidor Paper 1.21.4 com jogadores simulados e montarias que se movem com a física do próprio jogo. Ela também foi jogada com um cliente real do Minecraft em um servidor de teste local, onde o nado, as armaduras de cavalo com as texturas e o resgate do vazio funcionaram bem.
+A versão 1.0.0 foi testada em um servidor Paper 1.21.4 com jogadores simulados e montarias que se movem com a física do próprio jogo. Ela também foi jogada com um cliente real do Minecraft em um servidor de teste local, onde o nado, as armaduras de cavalo com as texturas e o resgate do vazio funcionaram bem. Os quatro bônus raros da 1.1.0 e os moldes deles também foram experimentados lá com um cliente real.
 
-- Coberto: boiar na água e na lava e subir na margem com cada tipo de montaria, o cavalo esqueleto no fundo, cada sela posta e tirada, morte, reinício do servidor, chunks descarregados, saque dos baús, treino, ficha, regiões do vane, as armaduras de cavalo (ferraria, proteção, lava e queda no vazio, com e sem jogador) e a trombeta (chunks descarregados, longas distâncias, outra dimensão, reinício e queda do servidor logo após um chamado).
+- Coberto: boiar na água e na lava e subir na margem com cada tipo de montaria, o cavalo esqueleto no fundo, cada sela posta e tirada, morte, reinício do servidor, chunks descarregados, saque dos baús, treino, ficha, regiões do vane, as armaduras de cavalo (ferraria, proteção, lava e queda no vazio, com e sem jogador), os bônus raros (ferraria, saque e cada efeito) e a trombeta (chunks descarregados, longas distâncias, outra dimensão, reinício e queda do servidor logo após um chamado).
 - Com ping muito alto (500 ms), o cavalo ainda balança um pouco ao boiar, e o gelo pode aparecer com um leve atraso na frente dos cavalos mais rápidos.
 - Custo com 10 jogadores montados em um PC comum, a cada tick de 50 ms: 0,06 a 0,11 ms em terra, 0,10 ms boiando e 0,50 ms com os dez correndo sobre a água com a sela do Gelo. Sem ninguém montado, nenhuma tarefa roda.
 
 ## Licença
 
-[MIT](LICENSE), menos as texturas das armaduras: elas são a armadura de diamante para cavalo do jogo com outras cores, e a original pertence à Mojang.
+[MIT](LICENSE), menos as texturas: as armaduras são a de diamante para cavalo do jogo com outras cores, e os moldes têm a forma e as sombras dos moldes de acabamento do jogo. Os originais pertencem à Mojang.

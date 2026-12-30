@@ -20,7 +20,8 @@ import org.bukkit.entity.EntityType;
 record Settings(boolean swimming, double vigorHealth, double featherJump, double featherFall, int iceRadius, int iceTicks,
                 Map<Saddle, Map<NamespacedKey, Double>> loot, double otherLoot, Training training,
                 List<Material> feedRecipe, int feedAmount, List<Material> trumpetRecipe, int trumpetWaitTicks,
-                Map<HorseArmor, HorseArmors.Protection> armors, int voidWaitMinutes) {
+                Map<HorseArmor, HorseArmors.Protection> armors, int voidWaitMinutes, ArmorBonusEffects.Strength armorBonuses,
+                Map<ArmorBonus, Map<NamespacedKey, Double>> templateLoot, double otherTemplateLoot) {
     private static final int TICKS_PER_SECOND = 20;
     private static final int MAX_POINTS = 1_000_000;
     private static final int CRAFTING_SLOTS = 9;
@@ -42,6 +43,10 @@ record Settings(boolean swimming, double vigorHealth, double featherJump, double
             armors.put(armor, new HorseArmors.Protection(in.number(path + ".protecao", 0, 30), in.number(path + ".resistencia", 0, 20),
                 in.number(path + ".empurrao", 0, 100) / 100));
         }
+        Map<ArmorBonus, Map<NamespacedKey, Double>> templateLoot = new EnumMap<>(ArmorBonus.class);
+        for (ArmorBonus bonus : ArmorBonus.values()) {
+            templateLoot.put(bonus, in.chances("saque-dos-moldes." + bonus.id));
+        }
         return new Settings(config.getBoolean("nado.ativo"),
             in.number("selas.vigor.coracoes", 0, 100) * 2,
             in.number("selas.pena.pulo", 0, 100) / 100, in.number("selas.pena.dano-de-queda", 0, 100) / 100,
@@ -56,7 +61,10 @@ record Settings(boolean swimming, double vigorHealth, double featherJump, double
                 (int) (in.number("treino.segundos-entre-saltos", 0, 3600) * TICKS_PER_SECOND), in.whole("treino.por-racao", 0, MAX_POINTS)),
             in.recipe("racao.receita"), in.whole("racao.quantidade", 1, 64),
             in.recipe("trombeta.receita"), (int) (in.number("trombeta.segundos", 1, 3600) * TICKS_PER_SECOND),
-            armors, in.whole("armaduras.espera-do-vazio", 0, 1440));
+            armors, in.whole("armaduras.espera-do-vazio", 0, 1440),
+            new ArmorBonusEffects.Strength(in.number("bonus-das-armaduras.espinhos", 0, 100) / 100, in.number("bonus-das-armaduras.muralha", 0, 100) / 100,
+                in.number("bonus-das-armaduras.guardia", 0, 100) / 100, in.whole("bonus-das-armaduras.espera-da-ultima-chance", 0, 1440)),
+            templateLoot, in.number("saque-dos-moldes.outros-data-packs", 0, 100) / 100);
     }
 
     private record Reader(FileConfiguration config, Logger logger) {
@@ -81,7 +89,7 @@ record Settings(boolean swimming, double vigorHealth, double featherJump, double
             return (int) Math.round(number(path, min, max));
         }
 
-        /** An empty section turns the loot of that saddle off. */
+        /** An empty section turns the loot of that item off. */
         Map<NamespacedKey, Double> chances(String path) {
             Map<NamespacedKey, Double> chances = new HashMap<>();
             ConfigurationSection section = config.isSet(path) ? config.getConfigurationSection(path) : defaults().getConfigurationSection(path);

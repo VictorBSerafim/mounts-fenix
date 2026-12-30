@@ -16,6 +16,7 @@ final class MountsCommand implements TabExecutor {
     private static final String FEED = "racao";
     private static final String TRUMPET = "trombeta";
     private static final String ARMOR = "armadura-";
+    private static final String TEMPLATE = "molde-";
     private static final int FEED_AMOUNT = 16;
 
     private final MountItems items;
@@ -57,6 +58,10 @@ final class MountsCommand implements TabExecutor {
         if (saddle != null) {
             return items.createSaddle(saddle);
         }
+        ArmorBonus bonus = name.startsWith(TEMPLATE) ? ArmorBonus.byId(name.substring(TEMPLATE.length())) : null;
+        if (bonus != null) {
+            return armors.createTemplate(bonus);
+        }
         HorseArmor armor = name.startsWith(ARMOR) ? HorseArmor.byId(name.substring(ARMOR.length())) : null;
         return armor == null ? null : armors.create(armor);
     }
@@ -73,6 +78,9 @@ final class MountsCommand implements TabExecutor {
         }
         for (HorseArmor armor : HorseArmor.values()) {
             options.add(ARMOR + armor.id);
+        }
+        for (ArmorBonus bonus : ArmorBonus.values()) {
+            options.add(TEMPLATE + bonus.id);
         }
         options.add(FEED);
         options.add(TRUMPET);

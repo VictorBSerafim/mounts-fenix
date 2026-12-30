@@ -103,10 +103,42 @@ armaduras:
   # De quanto em quanto tempo, em minutos, a de Enderite salva o cavalo do vazio.
   espera-do-vazio: 20
 
-# Desenho das duas armaduras. Quem recusar vê o ícone da de diamante, e a armadura no cavalo fica invisível.
+# Bônus raros, postos em qualquer armadura de cavalo com um molde. Cada armadura guarda um só.
+bonus-das-armaduras:
+  # Porcentagem do dano de um golpe de perto que volta para quem bateu no cavalo.
+  espinhos: 50
+  # Porcentagem a menos no dano de projéteis e explosões contra o cavalo.
+  muralha: 50
+  # Porcentagem do dano de quem está montado que passa para o cavalo. Para quando o cavalo ficaria com menos de 4 corações.
+  guardia: 30
+  # De quanto em quanto tempo, em minutos, a Última Chance salva o mesmo cavalo.
+  espera-da-ultima-chance: 30
+
+# Chance, em porcentagem, de cada molde aparecer em um baú, além do saque normal.
+saque-dos-moldes:
+  espinhos:
+    "minecraft:chests/jungle_temple": 6
+    "minecraft:chests/underwater_ruin_big": 3
+    "minecraft:chests/trial_chambers/reward": 2
+  muralha:
+    "minecraft:chests/pillager_outpost": 5
+    "minecraft:chests/nether_bridge": 4
+    "minecraft:chests/stronghold_corridor": 3
+  guardia:
+    "minecraft:chests/woodland_mansion": 6
+    "minecraft:chests/desert_pyramid": 3
+    "minecraft:chests/buried_treasure": 4
+  ultima-chance:
+    "minecraft:chests/ancient_city": 3
+    "minecraft:chests/end_city_treasure": 3
+    "minecraft:chests/bastion_treasure": 6
+  # Baús de estruturas trazidas por data packs: a chance de vir um dos quatro moldes, sorteado.
+  outros-data-packs: 0.5
+
+# Desenhos das duas armaduras e dos quatro moldes. Quem recusar vê o ícone da de diamante, e a armadura no cavalo fica invisível.
 texturas:
   ativo: true
-  url: "https://raw.githubusercontent.com/VictorBSerafim/mounts-fenix/main/dist/mounts-fenix-textures-1.0.0.zip"
-  sha1: "62469cb4411d50b91c309d21b84621564930d553"
+  url: "https://raw.githubusercontent.com/VictorBSerafim/mounts-fenix/main/dist/mounts-fenix-textures-1.1.0.zip"
+  sha1: "79619ca5c037ebb5e582c469301219be36e055b5"
   aviso: "Texturas das armaduras de cavalo deste servidor."
   obrigatorio: false
